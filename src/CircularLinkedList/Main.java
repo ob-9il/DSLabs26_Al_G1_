@@ -5,7 +5,7 @@ public class Main {
         CircularLinkedList<String> clist = new CircularLinkedList<String>();
         clist.addFirst("Shahd");
         clist.addFirst("Alaa");
-        clist.addLast("Shatha");//
+        clist.addLast("Shatha"); //
         clist.addLast("Noor"); //
         clist.addLast("Ruba"); //
         clist.addLast("Amal");
@@ -15,13 +15,12 @@ public class Main {
         clist.removeLast();
         // alaa shahd shatha noor ruba
         System.out.println(clist.getFirst());
-        //shahd
+        // shahd
         System.out.println(clist.getLast());
         // ruba
-        clist.display(); //shahd--> shatha--> noor--> ruba-->go first(shahd)
+        clist.display(); // shahd--> shatha--> noor--> ruba-->go first(shahd)
 
         clist.rotate();
         clist.display(); // shatha--> noor--> ruba-->shahd go first(shatha)
-
     }
 }

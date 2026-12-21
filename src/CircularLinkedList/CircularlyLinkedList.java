@@ -1,12 +1,10 @@
-package CircularLinkedList;
+package CircualrLinkedList;
 
-import SinglyLinkedList.SinglyLinkedList;
-
-public class CircularLinkedList<E> {
+public class CircularlyLinkedList<E> {
     private Node<E> tail;
     private int size;
 
-    public CircularLinkedList() {
+    public CircularlyLinkedList() {
         tail = null;
         size = 0;
     }
@@ -19,41 +17,36 @@ public class CircularLinkedList<E> {
         return size() == 0;
     }
 
-    public void addFirst(E element) {
+    public void addFirst(E data) {
         if (isEmpty()) {
-            Node<E> newNode = new Node(element, null);
+            Node<E> newNode = new Node(data, null);
             tail = newNode;
             newNode.setNext(tail);
         } else {
-            Node<E> newNode = new Node(element, tail.getNext());
+            Node<E> newNode = new Node(data, tail.getNext());
             tail.setNext(newNode);
         }
         size++;
     }
 
-    public void addLast(E element) {
-        addFirst(element);
+    public void addLast(E data) {
+        addFirst(data);
         tail = tail.getNext();
-    }
-
-    public void rotate() {
-        if (tail != null)
-            tail = tail.getNext();
     }
 
     public E getFirst() {
         if (isEmpty()) return null;
-        return tail.getNext().getElement();
+        return tail.getNext().getData();
     }
 
     public E getLast() {
         if (isEmpty()) return null;
-        return tail.getElement();
+        return tail.getData();
     }
 
     public E removeFirst() {
         if (isEmpty()) return null;
-        E delete = tail.getNext().getElement();
+        E delete = tail.getNext().getData();
         if (tail == tail.getNext())
             tail = null;
         else {
@@ -63,9 +56,14 @@ public class CircularLinkedList<E> {
         return delete;
     }
 
+    public void rotate() {
+        if (tail != null)
+            tail = tail.getNext();
+    }
+
     public E removeLast() {
         if (isEmpty()) return null;
-        E delete = tail.getElement();
+        E delete = tail.getData();
         if (tail == tail.getNext())
             tail = null;
         else {
@@ -80,32 +78,23 @@ public class CircularLinkedList<E> {
         return delete;
     }
 
-    public void display() {
-        if (isEmpty()) return;
-        Node<E> temp = tail.getNext();
-        do {
-            System.out.print(temp.getElement() + "-->");
-            temp = temp.getNext();
-        } while (temp != tail.getNext());
-        System.out.println("go first(" + temp.getElement() + ")");
-    }
 }
 
 class Node<E> {
-    private E element;
+    private E data;
     private Node<E> next;
 
-    public Node(E element, Node<E> next) {
-        this.element = element;
+    public Node(E data, Node<E> next) {
+        this.data = data;
         this.next = next;
     }
 
-    public E getElement() {
-        return element;
+    public E getData() {
+        return data;
     }
 
-    public void setElement(E element) {
-        this.element = element;
+    public void setData(E data) {
+        this.data = data;
     }
 
     public Node<E> getNext() {
